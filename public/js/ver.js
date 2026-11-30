@@ -80,7 +80,7 @@
     $('barra').firstElementChild.style.width = `${datos.pct}%`; info(datos.pct, datos.completado);
     marca();
     v.src = `${base}/video`; v.controls = true;
-    hb = setInterval(() => { if (!v.paused) latido(); }, 10000);
+    hb = setInterval(() => { if (!v.paused) latido(); }, 25000);   // cada 25 s (el servidor acepta hasta 30 s por latido); al pausar, terminar o salir se manda lo que falte
     v.addEventListener('ended', () => latido(true));
     v.addEventListener('pause', () => { if (acum > 0) latido(); });
     window.addEventListener('pagehide', () => { if (acum > 0) navigator.sendBeacon?.(`${base}/progreso`, new Blob([JSON.stringify({ delta: acum, t: v.currentTime })], { type: 'application/json' })); });

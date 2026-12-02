@@ -109,12 +109,16 @@ if (window.top !== window.self) window.top.location.replace('/');
   const route = () => {
     const token = new URLSearchParams(location.hash.slice(1)).get('invite');
     if (token) startInvite(token);
-    else { show('login'); mountTurnstile('login'); }
+    else {
+      show('login'); mountTurnstile('login');
+      if (h.has('ingreso')) { const e = $('login').querySelector('[data-err]'); if (e) e.textContent = 'El ingreso con Google venció. Intenta otra vez.'; history.replaceState(null, '', location.pathname); }
+    }
   };
   addEventListener('hashchange', route);
   api('/api/config').then((c) => {
     cfg = c;
     document.querySelector('[data-app]').textContent = c.app;
+    const g = document.querySelector('[data-google]'); if (g && c.google) { g.href = c.google; g.hidden = false; }
     document.title = `Ingresar · ${c.app}`;
   }).catch(() => {}).finally(route);
 })();

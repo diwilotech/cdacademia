@@ -22,7 +22,8 @@ const publicBusiness = (b) => ({ id: b.id, name: b.name, slug: b.slug, role: b.r
 
 export function routes(r) {
   // Datos públicos para el login: nombre de la app y llave pública de Turnstile.
-  r.get('/api/config', 'public', async (c) => json({ app: APP.nombre, tema: APP.tema, turnstileSiteKey: c.env.TURNSTILE_SITE_KEY || null, policyVersion: POLICY_VERSION }));
+  r.get('/api/config', 'public', async (c) => json({ app: APP.nombre, tema: APP.tema, turnstileSiteKey: c.env.TURNSTILE_SITE_KEY || null, policyVersion: POLICY_VERSION,
+    google: c.env.DIWILO_APP ? `${c.env.DIWILO_URL || 'https://diwilo.com'}/ingreso/google?app=${encodeURIComponent(c.env.DIWILO_APP)}` : null }));
 
   r.post('/api/auth/login', 'public', async (c) => {
     const { email, password, turnstile } = await readJson(c.req);
